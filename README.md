@@ -169,7 +169,7 @@ make snapshot     # local release archives via GoReleaser, nothing published
 
 The code is two packages. `cmd/kiro-imefix` holds the CLI, configuration, pty setup, signal handling, and the goroutines that move bytes. `internal/input` holds the tokenizer, the U+202F filter, and the coalescing used by `coalesce` mode. The input package does not depend on terminals or processes, which is why its tests are plain unit tests.
 
-Releases are cut by pushing a tag such as `v1.0.0`. The release workflow runs vet and the race-enabled tests on Linux, then GoReleaser builds the archives, writes `checksums.txt`, and publishes the release notes taken from `CHANGELOG.md`. macOS is covered by the CI workflow on `main` and on pull requests. [CONTRIBUTING.md](CONTRIBUTING.md) has the details for contributors.
+Releases are cut by pushing a tag such as `v1.0.0`. The release workflow runs vet and the race-enabled tests on Linux, then GoReleaser builds the archives, writes `checksums.txt`, and publishes the release notes taken from `CHANGELOG.md`. CI runs the same checks and also cross-compiles for both macOS architectures. [CONTRIBUTING.md](CONTRIBUTING.md) has the details for contributors.
 
 ## Documentation
 

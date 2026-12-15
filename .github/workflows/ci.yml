@@ -18,7 +18,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # The macOS entry is parked: GitHub's hosted macOS runners are rejecting
+        # jobs right now. The build job below still cross-compiles both darwin
+        # architectures. Add macos-latest back here once the runners recover.
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
