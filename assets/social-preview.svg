@@ -1,35 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="imefix social preview">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="kiro-imefix social preview">
   <defs>
     <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#080d18"/>
       <stop offset="1" stop-color="#111b2e"/>
     </linearGradient>
-    <linearGradient id="sacc" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#2dd4bf"/>
-      <stop offset="1" stop-color="#60a5fa"/>
+    <linearGradient id="sghost" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="372">
+      <stop offset="0" stop-color="#f4f8ff"/>
+      <stop offset="1" stop-color="#bccbe0"/>
     </linearGradient>
+    <linearGradient id="sacc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="sglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
   <rect width="1280" height="640" fill="url(#sbg)"/>
   <rect x="0" y="0" width="1280" height="640" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="4"/>
 
-  <g transform="translate(112,200) scale(0.48)">
+  <!-- logo tile -->
+  <g transform="translate(104,192) scale(0.52)">
     <rect width="512" height="512" rx="112" fill="#0d1626"/>
     <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4"/>
-    <g fill="#ffffff" fill-opacity="0.24">
-      <circle cx="84" cy="110" r="9"/>
-      <circle cx="116" cy="110" r="9"/>
-      <circle cx="148" cy="110" r="9"/>
+    <circle cx="256" cy="250" r="170" fill="url(#sglow)"/>
+
+    <rect x="128" y="372" width="256" height="72" rx="18" fill="#1b2740" stroke="#33415c" stroke-width="2"/>
+    <g fill="#2b3852">
+      <rect x="150" y="386" width="36" height="40" rx="8"/>
+      <rect x="194" y="386" width="36" height="40" rx="8"/>
+      <rect x="282" y="386" width="36" height="40" rx="8"/>
+      <rect x="326" y="386" width="36" height="40" rx="8"/>
     </g>
-    <text x="256" y="320" text-anchor="middle" font-family="'DejaVu Sans Mono','JetBrains Mono',Menlo,Consolas,monospace" font-size="156" font-weight="700" letter-spacing="-3"><tspan fill="#e6ecf7">ch</tspan><tspan fill="url(#sacc)">ào</tspan></text>
-    <text x="256" y="428" text-anchor="middle" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="42" fill="#8ea3c0" letter-spacing="10">imefix</text>
+    <rect x="240" y="391" width="34" height="38" rx="8" fill="url(#sacc)"/>
+    <rect x="244" y="388" width="26" height="8" rx="4" fill="#99f6e4" opacity="0.55"/>
+
+    <path d="M166 318 L182 364" stroke="url(#sghost)" stroke-width="26" stroke-linecap="round" fill="none"/>
+    <path d="M346 318 L330 364" stroke="url(#sghost)" stroke-width="26" stroke-linecap="round" fill="none"/>
+
+    <path d="M160 330 L160 206 A96 96 0 0 1 352 206 L352 330
+             A32 32 0 0 1 288 330
+             A32 32 0 0 1 224 330
+             A32 32 0 0 1 160 330 Z"
+          fill="url(#sghost)"/>
+
+    <ellipse cx="184" cy="372" rx="18" ry="11" fill="url(#sghost)"/>
+    <ellipse cx="328" cy="372" rx="18" ry="11" fill="url(#sghost)"/>
+
+    <ellipse cx="222" cy="196" rx="15" ry="20" fill="#0b1220"/>
+    <ellipse cx="290" cy="196" rx="15" ry="20" fill="#0b1220"/>
+    <circle cx="227" cy="189" r="5" fill="#e6ecf7" opacity="0.9"/>
+    <circle cx="295" cy="189" r="5" fill="#e6ecf7" opacity="0.9"/>
+
+    <text x="256" y="488" text-anchor="middle"
+          font-family="'DejaVu Sans Mono','JetBrains Mono',Menlo,Consolas,monospace"
+          font-size="34" font-weight="700" fill="#93a8c6" letter-spacing="2">kiro-imefix</text>
   </g>
 
-  <text x="422" y="222" font-family="'DejaVu Sans','Inter',sans-serif" font-size="84" font-weight="700" fill="#f1f5f9">imefix</text>
-  <text x="422" y="284" font-family="'DejaVu Sans Mono','JetBrains Mono',monospace" font-size="28" fill="#94a3b8">github.com/luandnh/kiro-imefix</text>
-  <text x="422" y="344" font-family="'DejaVu Sans','Inter',sans-serif" font-size="32" fill="#cbd5e1">Run kiro-cli behind a pty so Vietnamese input</text>
-  <text x="422" y="386" font-family="'DejaVu Sans','Inter',sans-serif" font-size="32" fill="#cbd5e1">methods stop eating characters.</text>
+  <!-- copy -->
+  <text x="432" y="232" font-family="'DejaVu Sans','Inter',sans-serif" font-size="76" font-weight="700" fill="#f1f5f9">kiro-imefix</text>
+  <text x="434" y="290" font-family="'DejaVu Sans Mono','JetBrains Mono',monospace" font-size="26" fill="#94a3b8">github.com/luandnh/kiro-imefix</text>
+  <text x="434" y="350" font-family="'DejaVu Sans','Inter',sans-serif" font-size="30" fill="#cbd5e1">Run kiro-cli behind a pty so Vietnamese</text>
+  <text x="434" y="392" font-family="'DejaVu Sans','Inter',sans-serif" font-size="30" fill="#cbd5e1">input methods stop eating characters.</text>
 
-  <rect x="422" y="432" width="330" height="56" rx="28" fill="none" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="2"/>
-  <text x="587" y="467" text-anchor="middle" font-family="'DejaVu Sans Mono',monospace" font-size="22" fill="#5eead4">chào → not cào</text>
+  <rect x="434" y="432" width="252" height="56" rx="28" fill="none" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="560" y="467" text-anchor="middle" font-family="'DejaVu Sans Mono',monospace" font-size="22" fill="#5eead4">chào stays chào</text>
 </svg>

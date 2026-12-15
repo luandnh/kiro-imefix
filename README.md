@@ -1,7 +1,7 @@
 # kiro-imefix
 
 <p align="center">
-  <img src="assets/logo.svg" alt="imefix logo" width="112">
+  <img src="assets/logo.svg" alt="kiro-imefix logo" width="112">
 </p>
 
 <p align="center">
