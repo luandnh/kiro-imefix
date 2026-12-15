@@ -47,5 +47,6 @@ changelog:
 release:
   draft: false
   prerelease: auto
-  footer: |
-    **Full changelog**: https://github.com/luandnh/kiro-imefix/compare/{{ .PreviousTag }}...{{ .Tag }}
+
+  # The release workflow passes the matching CHANGELOG.md section with
+  # --release-notes, which replaces the generated changelog above.
