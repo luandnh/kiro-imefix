@@ -53,7 +53,7 @@ The child MUST be started with `argv[0]` equal to the unresolved `command` strin
 
 ## 5. Terminal detection
 
-Kiro-imefix MUST check whether both stdin and stdout are terminals.
+The program MUST check whether both stdin and stdout are terminals.
 
 If either is not a terminal, kiro-imefix MUST NOT allocate a pty, MUST NOT filter or pace input, and MUST replace its own process image with the resolved program, inheriting argv and environment. If the replacement fails, kiro-imefix MUST print a diagnostic and exit 127.
 
