@@ -4,7 +4,7 @@
       <stop offset="0" stop-color="#080d18"/>
       <stop offset="1" stop-color="#111b2e"/>
     </linearGradient>
-    <linearGradient id="sghost" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="372">
+    <linearGradient id="sghost" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f4f8ff"/>
       <stop offset="1" stop-color="#bccbe0"/>
     </linearGradient>
@@ -25,20 +25,7 @@
   <g transform="translate(104,192) scale(0.52)">
     <rect width="512" height="512" rx="112" fill="#0d1626"/>
     <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4"/>
-    <circle cx="256" cy="250" r="170" fill="url(#sglow)"/>
-
-    <rect x="128" y="372" width="256" height="72" rx="18" fill="#1b2740" stroke="#33415c" stroke-width="2"/>
-    <g fill="#2b3852">
-      <rect x="150" y="386" width="36" height="40" rx="8"/>
-      <rect x="194" y="386" width="36" height="40" rx="8"/>
-      <rect x="282" y="386" width="36" height="40" rx="8"/>
-      <rect x="326" y="386" width="36" height="40" rx="8"/>
-    </g>
-    <rect x="240" y="391" width="34" height="38" rx="8" fill="url(#sacc)"/>
-    <rect x="244" y="388" width="26" height="8" rx="4" fill="#99f6e4" opacity="0.55"/>
-
-    <path d="M166 318 L182 364" stroke="url(#sghost)" stroke-width="26" stroke-linecap="round" fill="none"/>
-    <path d="M346 318 L330 364" stroke="url(#sghost)" stroke-width="26" stroke-linecap="round" fill="none"/>
+    <circle cx="256" cy="246" r="170" fill="url(#sglow)"/>
 
     <path d="M160 330 L160 206 A96 96 0 0 1 352 206 L352 330
              A32 32 0 0 1 288 330
@@ -46,15 +33,22 @@
              A32 32 0 0 1 160 330 Z"
           fill="url(#sghost)"/>
 
-    <ellipse cx="184" cy="372" rx="18" ry="11" fill="url(#sghost)"/>
-    <ellipse cx="328" cy="372" rx="18" ry="11" fill="url(#sghost)"/>
-
     <ellipse cx="222" cy="196" rx="15" ry="20" fill="#0b1220"/>
     <ellipse cx="290" cy="196" rx="15" ry="20" fill="#0b1220"/>
     <circle cx="227" cy="189" r="5" fill="#e6ecf7" opacity="0.9"/>
     <circle cx="295" cy="189" r="5" fill="#e6ecf7" opacity="0.9"/>
 
-    <text x="256" y="488" text-anchor="middle"
+    <rect x="128" y="366" width="256" height="74" rx="18" fill="#1b2740" stroke="#33415c" stroke-width="2"/>
+    <g fill="#2b3852">
+      <rect x="150" y="380" width="36" height="42" rx="8"/>
+      <rect x="194" y="380" width="36" height="42" rx="8"/>
+      <rect x="282" y="380" width="36" height="42" rx="8"/>
+      <rect x="326" y="380" width="36" height="42" rx="8"/>
+    </g>
+    <rect x="240" y="385" width="34" height="40" rx="8" fill="url(#sacc)"/>
+    <rect x="244" y="382" width="26" height="8" rx="4" fill="#99f6e4" opacity="0.55"/>
+
+    <text x="256" y="486" text-anchor="middle"
           font-family="'DejaVu Sans Mono','JetBrains Mono',Menlo,Consolas,monospace"
           font-size="34" font-weight="700" fill="#93a8c6" letter-spacing="2">kiro-imefix</text>
   </g>

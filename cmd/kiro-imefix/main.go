@@ -1,9 +1,9 @@
-// imefix runs a TUI program behind a pty and paces keyboard input.
+// kiro-imefix runs a TUI program behind a pty and paces keyboard input.
 //
 // Vietnamese typing tools such as OpenKey rewrite a word by sending a U+202F
 // placeholder, several backspaces and the replacement text. Some TUIs (kiro-cli
 // v3) do not insert U+202F but still apply every backspace, which eats a real
-// character ("chào" becomes "cào"). imefix drops the placeholder and its
+// character ("chào" becomes "cào"). kiro-imefix drops the placeholder and its
 // backspace, and splits key bursts into single keys.
 package main
 
@@ -26,33 +26,33 @@ import (
 // version is set at build time with -ldflags "-X main.version=...".
 var version = "dev"
 
-const usage = `imefix: run kiro-cli (or another TUI program) behind a pty and pace
+const usage = `kiro-imefix: run kiro-cli (or another TUI program) behind a pty and pace
 keyboard input so Vietnamese IMEs such as OpenKey do not corrupt text.
 
 Usage:
-    imefix [args...]        same as: kiro-cli [args...]
-    imefix --imefix-help    show this help
-    imefix --imefix-version show the imefix version
+    kiro-imefix [args...]                same as: kiro-cli [args...]
+    kiro-imefix --kiro-imefix-help       show this help
+    kiro-imefix --kiro-imefix-version    show the kiro-imefix version
 
 Every other argument is passed to the wrapped program unchanged, so
-"imefix --help" prints kiro-cli's help. Configure imefix with environment
-variables:
+"kiro-imefix --help" prints kiro-cli's help. Configure kiro-imefix with
+environment variables:
 
-    IMEFIX_COMMAND     program to run                        (default kiro-cli)
-    IMEFIX_MODE        split | coalesce | off                (default split)
-                         split:    one key per write, with a delay
-                         coalesce: cancel "char + backspace" pairs in a burst
-                         off:      pass input through unchanged
-    IMEFIX_DELAY_MS    min delay between writes in split mode (default 2)
-    IMEFIX_KEEP_DUMMY  1/true: do not filter OpenKey's U+202F placeholder
-    IMEFIX_DEBUG       file that receives raw input events
-                       (the log contains what you type)
+    KIRO_IMEFIX_COMMAND     program to run                          (default kiro-cli)
+    KIRO_IMEFIX_MODE        split | coalesce | off                  (default split)
+                              split:    one key per write, with a delay
+                              coalesce: cancel "char + backspace" pairs in a burst
+                              off:      pass input through unchanged
+    KIRO_IMEFIX_DELAY_MS    min delay between writes in split mode  (default 2)
+    KIRO_IMEFIX_KEEP_DUMMY  1/true: keep OpenKey's U+202F placeholder
+    KIRO_IMEFIX_DEBUG       file that receives raw input events
+                            (the log contains what you type)
 `
 
 func main() { os.Exit(run(os.Args[1:])) }
 
 // resolve finds the program to run. It skips executables that are the same
-// file as imefix itself, so a symlink or alias named kiro-cli cannot recurse.
+// file as kiro-imefix itself, so a symlink or alias named kiro-cli cannot recurse.
 func resolve(name string) (string, error) {
 	self, _ := os.Executable()
 	selfInfo, _ := os.Stat(self)
@@ -79,31 +79,31 @@ func resolve(name string) (string, error) {
 func run(args []string) int {
 	if len(args) == 1 {
 		switch args[0] {
-		case "--imefix-help":
+		case "--kiro-imefix-help":
 			fmt.Print(usage)
 			return 0
-		case "--imefix-version":
-			fmt.Println("imefix", version)
+		case "--kiro-imefix-version":
+			fmt.Println("kiro-imefix", version)
 			return 0
 		}
 	}
 	cfg, err := loadConfig(os.Getenv)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "imefix: %v\n", err)
+		fmt.Fprintf(os.Stderr, "kiro-imefix: %v\n", err)
 		return 2
 	}
 	mode, delay, debugPath, dropDummy := cfg.mode, cfg.delay, cfg.debugPath, cfg.dropDummy
 
 	path, err := resolve(cfg.command)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "imefix: %v\n", err)
+		fmt.Fprintf(os.Stderr, "kiro-imefix: %v\n", err)
 		return 127
 	}
 	argv := append([]string{cfg.command}, args...)
 
 	// Without a terminal there is nothing to pace: hand over to the program.
 	if !term.IsTerminal(int(os.Stdin.Fd())) || !term.IsTerminal(int(os.Stdout.Fd())) {
-		fmt.Fprintf(os.Stderr, "imefix: %v\n", syscall.Exec(path, argv, os.Environ()))
+		fmt.Fprintf(os.Stderr, "kiro-imefix: %v\n", syscall.Exec(path, argv, os.Environ()))
 		return 127
 	}
 
@@ -119,7 +119,7 @@ func run(args []string) int {
 	cmd := exec.Command(path, args...)
 	ptmx, err := pty.Start(cmd)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "imefix: cannot run %s: %v\n", cfg.command, err)
+		fmt.Fprintf(os.Stderr, "kiro-imefix: cannot run %s: %v\n", cfg.command, err)
 		return 127
 	}
 	defer func() { _ = ptmx.Close() }()
@@ -142,7 +142,7 @@ func run(args []string) int {
 
 	oldState, err := term.MakeRaw(int(os.Stdin.Fd()))
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "imefix: %v\n", err)
+		fmt.Fprintf(os.Stderr, "kiro-imefix: %v\n", err)
 		_ = cmd.Process.Kill()
 		return 1
 	}

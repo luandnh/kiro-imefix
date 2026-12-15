@@ -21,12 +21,14 @@ attached to the tag, with a `checksums.txt` holding their SHA-256 digests.
   read and writes the remainder in one go, without the per-key delay.
 - `off` mode: keeps the pty, resize handling, and debug logging, and passes
   input through unchanged.
-- `IMEFIX_COMMAND`, `IMEFIX_MODE`, `IMEFIX_DELAY_MS`, `IMEFIX_KEEP_DUMMY`, and
-  `IMEFIX_DEBUG` environment variables for configuration.
-- `--imefix-help` and `--imefix-version` for imefix's own help and version.
-- `IMEFIX_DEBUG` writes one line per read from stdin to a file created with
+- `KIRO_IMEFIX_COMMAND`, `KIRO_IMEFIX_MODE`, `KIRO_IMEFIX_DELAY_MS`,
+  `KIRO_IMEFIX_KEEP_DUMMY`, and `KIRO_IMEFIX_DEBUG` environment variables for
+  configuration.
+- `--kiro-imefix-help` and `--kiro-imefix-version` for the tool's own help and
+  version output.
+- `KIRO_IMEFIX_DEBUG` writes one line per read from stdin to a file created with
   mode 0600, for diagnosing input problems.
-- When stdin or stdout is not a terminal, imefix replaces itself with the
+- When stdin or stdout is not a terminal, kiro-imefix replaces itself with the
   wrapped program instead of allocating a pty, so pipes and scripts are
   unaffected.
 - CI on Linux and macOS (build, vet, race tests, lint, cross-compilation) and a
@@ -34,16 +36,18 @@ attached to the tag, with a `checksums.txt` holding their SHA-256 digests.
 
 ### Changed
 
-- Breaking: imefix no longer parses command-line options. All arguments are
-  passed to the wrapped program, so `imefix --help` prints kiro-cli's help.
-  Configuration moved to the `IMEFIX_*` environment variables.
-- Restructured into `cmd/imefix` (CLI, pty handling, configuration) and
+- Breaking: kiro-imefix no longer parses command-line options. All arguments are
+  passed to the wrapped program, so `kiro-imefix --help` prints kiro-cli's help.
+  Configuration moved to the `KIRO_IMEFIX_*` environment variables.
+- Restructured into `cmd/kiro-imefix` (CLI, pty handling, configuration) and
   `internal/input` (tokenizer, U+202F filter, coalescing).
+- Binary, archives, module path, and environment variables all use the
+  `kiro-imefix` name (`KIRO_IMEFIX_*`).
 
 ### Fixed
 
-- imefix refuses to run itself when a symlink or binary named `kiro-cli` on
-  `PATH` points at the imefix executable.
+- kiro-imefix refuses to run itself when a symlink or binary named `kiro-cli` on
+  `PATH` points at the kiro-imefix executable.
 
 [Unreleased]: https://github.com/luandnh/kiro-imefix/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/luandnh/kiro-imefix/releases/tag/v1.0.0

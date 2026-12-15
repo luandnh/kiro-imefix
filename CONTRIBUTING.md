@@ -16,7 +16,7 @@ The Makefile targets you will use most:
 
 | Target | What it runs |
 |--------|--------------|
-| `make build` | `go build` into `bin/imefix`, with the version from `git describe` |
+| `make build` | `go build` into `bin/kiro-imefix`, with the version from `git describe` |
 | `make test` | `go test -race ./...` |
 | `make cover` | tests with a coverage profile, printing the total |
 | `make lint` | `golangci-lint run ./...` with the config in `.golangci.yml` |
@@ -29,9 +29,9 @@ The Makefile targets you will use most:
 
 ## Where the code lives
 
-`cmd/imefix` is the thin part: flag-free argument handling, environment parsing in `config.go`, pty setup, terminal modes, signal forwarding, and the goroutines that move bytes. Anything worth testing belongs outside this package when it can reasonably live elsewhere.
+`cmd/kiro-imefix` is the thin part: flag-free argument handling, environment parsing in `config.go`, pty setup, terminal modes, signal forwarding, and the goroutines that move bytes. Anything worth testing belongs outside this package when it can reasonably live elsewhere.
 
-`internal/input` is the input pipeline: the `Tokenizer`, the `DummyFilter`, and `Coalesce`. It imports nothing from `cmd/imefix` and nothing that touches a terminal, so its tests run anywhere. Most behaviour changes belong here, with table-driven tests that feed byte slices and compare token slices.
+`internal/input` is the input pipeline: the `Tokenizer`, the `DummyFilter`, and `Coalesce`. It imports nothing from `cmd/kiro-imefix` and nothing that touches a terminal, so its tests run anywhere. Most behaviour changes belong here, with table-driven tests that feed byte slices and compare token slices.
 
 If you change the pipeline, read [docs/spec.md](docs/spec.md) first. It is the contract, and a change that contradicts it is a change to the spec as well. Update the spec in the same pull request rather than afterwards.
 
@@ -41,8 +41,8 @@ Run `gofmt` before committing; `make fmt` does it. `make lint` runs golangci-lin
 
 A few conventions that have held up:
 
-- Environment variable names are `IMEFIX_*`, and new ones need defaults that keep the current behaviour.
-- Error messages read `imefix: <what went wrong>`. Configuration errors name the variable and quote the value, as in `IMEFIX_MODE: want split, coalesce or off, got "fast"`.
+- Environment variable names are `KIRO_IMEFIX_*`, and new ones need defaults that keep the current behaviour.
+- Error messages read `kiro-imefix: <what went wrong>`. Configuration errors name the variable and quote the value, as in `KIRO_IMEFIX_MODE: want split, coalesce or off, got "fast"`.
 - New behaviour on the input path gets a test that feeds bytes the way a terminal would, including cases where the interesting bytes arrive split across two reads.
 - No new dependency unless the standard library genuinely cannot do the job. This is a small tool and it should stay easy to audit.
 
@@ -54,7 +54,7 @@ Release notes are generated from commit messages by GoReleaser, which filters ou
 
 ```
 fix: keep the placeholder filter state across reads
-feat: add IMEFIX_DELAY_MS=0 support for no sleep
+feat: add KIRO_IMEFIX_DELAY_MS=0 support for no sleep
 ```
 
 In the pull request body, say what the symptom was and how you verified the fix. "Ran `make test`, then typed `chào`, `tiếng`, and `người` in kiro-cli with OpenKey on" is more useful than a list of files changed.
@@ -73,6 +73,6 @@ The tag push triggers the release workflow. It runs the CI checks again, then Go
 
 ## Reporting bugs
 
-Use the issue templates. The bug report form asks for the imefix version, the wrapped program, your terminal and input method, and a debug log excerpt. That is enough to reproduce most reports without a follow-up round.
+Use the issue templates. The bug report form asks for the kiro-imefix version, the wrapped program, your terminal and input method, and a debug log excerpt. That is enough to reproduce most reports without a follow-up round.
 
 Security problems go through [SECURITY.md](SECURITY.md), not the public issue tracker.

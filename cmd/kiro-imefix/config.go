@@ -6,14 +6,14 @@ import (
 	"time"
 )
 
-// Environment variables that configure imefix. Command-line arguments are
-// never parsed by imefix, so they all reach the wrapped program unchanged.
+// Environment variables that configure kiro-imefix. Command-line arguments are
+// never parsed by kiro-imefix, so they all reach the wrapped program unchanged.
 const (
-	envCommand   = "IMEFIX_COMMAND"    // program to run (default kiro-cli)
-	envMode      = "IMEFIX_MODE"       // split | coalesce | off
-	envDelayMS   = "IMEFIX_DELAY_MS"   // delay between writes in split mode
-	envKeepDummy = "IMEFIX_KEEP_DUMMY" // 1/true: do not drop U+202F
-	envDebug     = "IMEFIX_DEBUG"      // file that receives raw input events
+	envCommand   = "KIRO_IMEFIX_COMMAND"    // program to run (default kiro-cli)
+	envMode      = "KIRO_IMEFIX_MODE"       // split | coalesce | off
+	envDelayMS   = "KIRO_IMEFIX_DELAY_MS"   // delay between writes in split mode
+	envKeepDummy = "KIRO_IMEFIX_KEEP_DUMMY" // 1/true: do not drop U+202F
+	envDebug     = "KIRO_IMEFIX_DEBUG"      // file that receives raw input events
 )
 
 type config struct {

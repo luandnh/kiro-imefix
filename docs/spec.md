@@ -1,61 +1,61 @@
 # Specification
 
-This document describes what imefix does, precisely enough that a second implementation could be checked against it. The key words MUST, MUST NOT, SHOULD, and MAY are used as in RFC 2119.
+This document describes what kiro-imefix does, precisely enough that a second implementation could be checked against it. The key words MUST, MUST NOT, SHOULD, and MAY are used as in RFC 2119.
 
-The reference implementation is `cmd/imefix` plus `internal/input` in this repository. Where the two disagree, the code is the bug.
+The reference implementation is `cmd/kiro-imefix` plus `internal/input` in this repository. Where the two disagree, the code is the bug.
 
 ## 1. Purpose
 
-imefix MUST run a child program with a pseudo-terminal as its controlling terminal, forward the child's output to imefix's stdout unchanged, and transform keyboard input from imefix's stdin before writing it to the child.
+kiro-imefix MUST run a child program with a pseudo-terminal as its controlling terminal, forward the child's output to kiro-imefix's stdout unchanged, and transform keyboard input from kiro-imefix's stdin before writing it to the child.
 
-The transformation exists to neutralize the U+202F placeholder used by Vietnamese input methods and to prevent a burst of keys from arriving as a single read. imefix MUST NOT modify, reorder, or delay the child's output.
+The transformation exists to neutralize the U+202F placeholder used by Vietnamese input methods and to prevent a burst of keys from arriving as a single read. kiro-imefix MUST NOT modify, reorder, or delay the child's output.
 
 ## 2. Command line contract
 
-imefix MUST treat every command-line argument as an argument for the child program, with two exceptions. When the argument list has exactly one element and that element is:
+kiro-imefix MUST treat every command-line argument as an argument for the child program, with two exceptions. When the argument list has exactly one element and that element is:
 
-- `--imefix-help`: imefix MUST print its own usage text to stdout and exit 0 without starting the child.
-- `--imefix-version`: imefix MUST print `imefix <version>` and a newline to stdout and exit 0 without starting the child.
+- `--kiro-imefix-help`: kiro-imefix MUST print its own usage text to stdout and exit 0 without starting the child.
+- `--kiro-imefix-version`: kiro-imefix MUST print `kiro-imefix <version>` and a newline to stdout and exit 0 without starting the child.
 
-In every other case, including when `--imefix-help` or `--imefix-version` appears alongside other arguments, imefix MUST NOT interpret the arguments and MUST pass all of them to the child in the same order.
+In every other case, including when `--kiro-imefix-help` or `--kiro-imefix-version` appears alongside other arguments, kiro-imefix MUST NOT interpret the arguments and MUST pass all of them to the child in the same order.
 
-imefix MUST NOT read any configuration from command-line flags.
+kiro-imefix MUST NOT read any configuration from command-line flags.
 
-The value printed by `--imefix-version` MUST be the build-time variable `main.version`, set with `-ldflags "-X main.version=..."`. When the variable is unset, it MUST be `dev`.
+The value printed by `--kiro-imefix-version` MUST be the build-time variable `main.version`, set with `-ldflags "-X main.version=..."`. When the variable is unset, it MUST be `dev`.
 
 ## 3. Configuration
 
-imefix MUST read its configuration once, after handling the reserved arguments and before starting the child. The source of configuration is the process environment, using the following variables.
+kiro-imefix MUST read its configuration once, after handling the reserved arguments and before starting the child. The source of configuration is the process environment, using the following variables.
 
 | Variable | Type | Default | Validation |
 |----------|------|---------|------------|
-| `IMEFIX_COMMAND` | string | `kiro-cli` | Non-empty string. Empty is treated as unset. |
-| `IMEFIX_MODE` | enum | `split` | One of `split`, `coalesce`, `off`. Any other value is an error. |
-| `IMEFIX_DELAY_MS` | float | `2` | Non-negative decimal number, milliseconds. Fractions MUST be accepted. Negative or unparseable values are an error. |
-| `IMEFIX_KEEP_DUMMY` | bool | unset (filter on) | Parsed with Go's `strconv.ParseBool` rules: `1`, `t`, `T`, `TRUE`, `true`, `True`, `0`, `f`, `F`, `FALSE`, `false`, `False`. Anything else is an error. When true, the U+202F filter MUST be disabled. |
-| `IMEFIX_DEBUG` | path | unset | Empty means no debug log. |
+| `KIRO_IMEFIX_COMMAND` | string | `kiro-cli` | Non-empty string. Empty is treated as unset. |
+| `KIRO_IMEFIX_MODE` | enum | `split` | One of `split`, `coalesce`, `off`. Any other value is an error. |
+| `KIRO_IMEFIX_DELAY_MS` | float | `2` | Non-negative decimal number, milliseconds. Fractions MUST be accepted. Negative or unparseable values are an error. |
+| `KIRO_IMEFIX_KEEP_DUMMY` | bool | unset (filter on) | Parsed with Go's `strconv.ParseBool` rules: `1`, `t`, `T`, `TRUE`, `true`, `True`, `0`, `f`, `F`, `FALSE`, `false`, `False`. Anything else is an error. When true, the U+202F filter MUST be disabled. |
+| `KIRO_IMEFIX_DEBUG` | path | unset | Empty means no debug log. |
 
-An invalid value MUST produce a diagnostic on stderr that names the offending variable and the value, and imefix MUST exit with status 2 without starting the child.
+An invalid value MUST produce a diagnostic on stderr that names the offending variable and the value, and kiro-imefix MUST exit with status 2 without starting the child.
 
-Unknown environment variables MUST be ignored. imefix MUST NOT read any configuration file.
+Unknown environment variables MUST be ignored. kiro-imefix MUST NOT read any configuration file.
 
-The delay MUST be converted from milliseconds to a duration with microsecond precision or better. `IMEFIX_DELAY_MS=0.5` therefore means 500µs, not 0.
+The delay MUST be converted from milliseconds to a duration with microsecond precision or better. `KIRO_IMEFIX_DELAY_MS=0.5` therefore means 500µs, not 0.
 
 ## 4. Program resolution
 
-Let `command` be `IMEFIX_COMMAND` or its default.
+Let `command` be `KIRO_IMEFIX_COMMAND` or its default.
 
-- If `command` contains the path separator of the platform (`/`), imefix MUST resolve it with the platform's usual executable lookup for paths, and MUST NOT search `PATH`.
-- Otherwise imefix MUST search each directory of `PATH` in order. Entries that are empty MUST be interpreted as the current directory. A candidate is usable when it exists, is not a directory, has the execute bit of user, group, or other set, and is not the same file as the running imefix executable. Same-file comparison MUST be by device and inode (Go's `os.SameFile`), so symlinks and hard links to imefix are both rejected. The first usable candidate wins.
-- If no candidate is usable, imefix MUST print a diagnostic and exit 127.
+- If `command` contains the path separator of the platform (`/`), kiro-imefix MUST resolve it with the platform's usual executable lookup for paths, and MUST NOT search `PATH`.
+- Otherwise kiro-imefix MUST search each directory of `PATH` in order. Entries that are empty MUST be interpreted as the current directory. A candidate is usable when it exists, is not a directory, has the execute bit of user, group, or other set, and is not the same file as the running kiro-imefix executable. Same-file comparison MUST be by device and inode (Go's `os.SameFile`), so symlinks and hard links to kiro-imefix are both rejected. The first usable candidate wins.
+- If no candidate is usable, kiro-imefix MUST print a diagnostic and exit 127.
 
 The child MUST be started with `argv[0]` equal to the unresolved `command` string, followed by the arguments from section 2.
 
 ## 5. Terminal detection
 
-Imefix MUST check whether both stdin and stdout are terminals.
+Kiro-imefix MUST check whether both stdin and stdout are terminals.
 
-If either is not a terminal, imefix MUST NOT allocate a pty, MUST NOT filter or pace input, and MUST replace its own process image with the resolved program, inheriting argv and environment. If the replacement fails, imefix MUST print a diagnostic and exit 127.
+If either is not a terminal, kiro-imefix MUST NOT allocate a pty, MUST NOT filter or pace input, and MUST replace its own process image with the resolved program, inheriting argv and environment. If the replacement fails, kiro-imefix MUST print a diagnostic and exit 127.
 
 ## 6. Input pipeline
 
@@ -84,7 +84,7 @@ Rules, applied at the current position in the stream:
 
 ### 6.2 Placeholder filter
 
-The filter is applied to each token produced by the tokenizer, in order, unless `IMEFIX_KEEP_DUMMY` is true. It has one state bit, initially clear, which persists across reads.
+The filter is applied to each token produced by the tokenizer, in order, unless `KIRO_IMEFIX_KEEP_DUMMY` is true. It has one state bit, initially clear, which persists across reads.
 
 For each token:
 
@@ -96,7 +96,7 @@ The filter MUST drop at most one backspace per U+202F. Consecutive backspaces af
 
 ### 6.3 Coalescing
 
-Coalescing applies only when `IMEFIX_MODE=coalesce`. It operates on the tokens of a single read, after the placeholder filter.
+Coalescing applies only when `KIRO_IMEFIX_MODE=coalesce`. It operates on the tokens of a single read, after the placeholder filter.
 
 Starting from an empty output list, for each token: if the token is a single byte `0x7f` or `0x08` and the last token in the output list starts with a printable byte (at least `0x20`, not `0x7f`, and not ESC), remove the last token from the output list. Otherwise append the token to the output list. After processing all tokens, join the remaining tokens into a single token. If the list is empty, emit no token.
 
@@ -106,37 +106,37 @@ Coalescing MUST NOT apply across reads: tokens from an earlier read cannot be ca
 
 The child receives one write per token in `split` and `coalesce` modes, and one write per read in `off` mode.
 
-In `split` mode, if the time since the previous completed write is less than `IMEFIX_DELAY_MS`, imefix MUST wait for the remainder before writing. This is a minimum interval between consecutive writes, not a fixed sleep per key. With `IMEFIX_DELAY_MS=0` no waiting occurs.
+In `split` mode, if the time since the previous completed write is less than `KIRO_IMEFIX_DELAY_MS`, kiro-imefix MUST wait for the remainder before writing. This is a minimum interval between consecutive writes, not a fixed sleep per key. With `KIRO_IMEFIX_DELAY_MS=0` no waiting occurs.
 
-In `coalesce` and `off` modes imefix MUST NOT wait between writes.
+In `coalesce` and `off` modes kiro-imefix MUST NOT wait between writes.
 
 The tokenizer, filter, and coalescing MUST NOT reorder tokens.
 
 ## 7. Output
 
-Bytes read from the pty master MUST be written to stdout unchanged, without tokenization, filtering, or added latency. imefix MUST continue copying output until either end of stream or until 200ms after the child has exited, whichever comes first.
+Bytes read from the pty master MUST be written to stdout unchanged, without tokenization, filtering, or added latency. kiro-imefix MUST continue copying output until either end of stream or until 200ms after the child has exited, whichever comes first.
 
 ## 8. Signals, terminal state, and exit status
 
-Before starting the child, imefix MUST put its stdin into raw mode. It MUST restore the terminal state on every exit path after the child starts or fails to start.
+Before starting the child, kiro-imefix MUST put its stdin into raw mode. It MUST restore the terminal state on every exit path after the child starts or fails to start.
 
-imefix MUST respond to `SIGWINCH` by copying the current terminal size from its stdin to the child's pty. It MUST apply the size once at startup, in case the signal arrives before the handler is installed.
+kiro-imefix MUST respond to `SIGWINCH` by copying the current terminal size from its stdin to the child's pty. It MUST apply the size once at startup, in case the signal arrives before the handler is installed.
 
-imefix MUST forward `SIGTERM` and `SIGHUP` to the child. It MUST NOT install a handler for `SIGINT`; in raw mode `^C` reaches imefix as byte `0x03` and is forwarded to the child as input.
+kiro-imefix MUST forward `SIGTERM` and `SIGHUP` to the child. It MUST NOT install a handler for `SIGINT`; in raw mode `^C` reaches kiro-imefix as byte `0x03` and is forwarded to the child as input.
 
 Exit status:
 
-- If the child exits normally, imefix MUST exit with the child's status.
-- If the child is killed by signal N, imefix MUST exit with `128 + N`.
-- If imefix cannot put the terminal into raw mode, it MUST exit 1 and terminate the child.
+- If the child exits normally, kiro-imefix MUST exit with the child's status.
+- If the child is killed by signal N, kiro-imefix MUST exit with `128 + N`.
+- If kiro-imefix cannot put the terminal into raw mode, it MUST exit 1 and terminate the child.
 - Configuration failure MUST exit 2 (section 3).
 - Failure to find or start the child MUST exit 127.
 
 ## 9. Debug log
 
-When `IMEFIX_DEBUG` names a path, imefix MUST append to that file, creating it with mode 0600 when absent. A file that cannot be opened MUST disable the log without failing the run.
+When `KIRO_IMEFIX_DEBUG` names a path, kiro-imefix MUST append to that file, creating it with mode 0600 when absent. A file that cannot be opened MUST disable the log without failing the run.
 
-For every read from stdin (before tokenization, after the raw read), imefix MUST write one line:
+For every read from stdin (before tokenization, after the raw read), kiro-imefix MUST write one line:
 
 ```
 <seconds>.<fraction> in  <quoted bytes>
@@ -144,7 +144,7 @@ For every read from stdin (before tokenization, after the raw read), imefix MUST
 
 where `<seconds>.<fraction>` is the Unix time in seconds with four decimal places, the text `in` is followed by exactly two spaces, and `<quoted bytes>` is the byte slice formatted the way Go's `%q` verb formats a string: printable characters as themselves, non-printable bytes as `\xNN` escapes. Lines MUST end with a newline. Output is not logged.
 
-Because the log contains keystrokes typed into the child, including passwords, imefix MUST NOT enable logging by default and MUST NOT write the log to stdout or stderr.
+Because the log contains keystrokes typed into the child, including passwords, kiro-imefix MUST NOT enable logging by default and MUST NOT write the log to stdout or stderr.
 
 ## 10. Worked examples
 
@@ -164,7 +164,7 @@ The child sees `c h a o BS BS à o`, which any line editor turns into `chào`.
 
 **Example D, brace of backspaces after one placeholder.** Input `U+202F 7F 7F x 7F` produces `7F`, `x`, `7F`. Only the first backspace is attributed to the placeholder.
 
-**Example E, coalesce.** Input `c h BS BS BS à` with `IMEFIX_MODE=coalesce` produces a single token containing `BS à`: the first two backspaces cancel `h` and `c`, the third has nothing printable left to cancel and survives.
+**Example E, coalesce.** Input `c h BS BS BS à` with `KIRO_IMEFIX_MODE=coalesce` produces a single token containing `BS à`: the first two backspaces cancel `h` and `c`, the third has nothing printable left to cancel and survives.
 
 **Example F, paste.** Input `ESC [ 200 ~ x 7F y ESC [ 201 ~ z` produces the tokens `ESC [ 200 ~`, `x 7F y ESC [ 201 ~`, `z`. The filter does not touch bytes inside the paste, and split mode writes the paste in one write.
 

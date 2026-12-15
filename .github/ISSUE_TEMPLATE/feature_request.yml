@@ -6,7 +6,7 @@ body:
     id: problem
     attributes:
       label: The problem you hit
-      description: Describe what you were trying to do and where imefix got in the way.
+      description: Describe what you were trying to do and where kiro-imefix got in the way.
     validations:
       required: true
 
@@ -22,7 +22,7 @@ body:
     id: alternatives
     attributes:
       label: Workarounds you tried
-      description: Other tools, settings, or combinations of IMEFIX_* variables that did not work.
+      description: Other tools, settings, or combinations of KIRO_IMEFIX_* variables that did not work.
 
   - type: input
     id: environment

@@ -22,7 +22,7 @@ body:
       label: Steps to reproduce
       description: Exact commands, environment variables, and keys pressed.
       placeholder: |
-        1. IMEFIX_DEBUG=/tmp/imefix.log imefix
+        1. KIRO_IMEFIX_DEBUG=/tmp/kiro-imefix.log kiro-imefix
         2. type "chào" with OpenKey enabled
     validations:
       required: true
@@ -30,7 +30,7 @@ body:
   - type: dropdown
     id: mode
     attributes:
-      label: IMEFIX_MODE
+      label: KIRO_IMEFIX_MODE
       options:
         - split (default)
         - coalesce
@@ -40,11 +40,11 @@ body:
       required: true
 
   - type: input
-    id: imefix-version
+    id: kiro-imefix-version
     attributes:
-      label: imefix version
-      description: Output of `imefix --imefix-version`.
-      placeholder: imefix v1.0.0
+      label: kiro-imefix version
+      description: Output of `kiro-imefix --kiro-imefix-version`.
+      placeholder: kiro-imefix v1.0.0
     validations:
       required: true
 
@@ -52,7 +52,7 @@ body:
     id: wrapped-program
     attributes:
       label: Wrapped program and version
-      placeholder: kiro-cli v3.0.0, or vim 9.1 with IMEFIX_COMMAND=vim
+      placeholder: kiro-cli v3.0.0, or vim 9.1 with KIRO_IMEFIX_COMMAND=vim
     validations:
       required: true
 
@@ -76,7 +76,7 @@ body:
     attributes:
       label: Debug log
       description: |
-        Output from `IMEFIX_DEBUG=/tmp/imefix.log imefix`, if you can share it. It records every key you typed, so remove anything private.
+        Output from `KIRO_IMEFIX_DEBUG=/tmp/kiro-imefix.log kiro-imefix`, if you can share it. It records every key you typed, so remove anything private.
       render: text
 
   - type: checkboxes

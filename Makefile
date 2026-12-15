@@ -1,4 +1,4 @@
-BIN            ?= imefix
+BIN            ?= kiro-imefix
 PREFIX         ?= $(HOME)/.local
 VERSION        ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 GO             ?= go
@@ -12,8 +12,8 @@ LDFLAGS        := -s -w -X main.version=$(VERSION)
 help: ## Print this help
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-build: ## Build bin/imefix
-	$(GO) build -trimpath -ldflags '$(LDFLAGS)' -o bin/$(BIN) ./cmd/imefix
+build: ## Build bin/kiro-imefix
+	$(GO) build -trimpath -ldflags '$(LDFLAGS)' -o bin/$(BIN) ./cmd/kiro-imefix
 
 test: ## Run the unit tests with the race detector
 	$(GO) test -race ./...
@@ -34,7 +34,7 @@ fmt-check: ## Fail when the source is not gofmt-clean
 lint: ## Run golangci-lint
 	$(GOLANGCI_LINT) run ./...
 
-install: build ## Install imefix into $(PREFIX)/bin
+install: build ## Install kiro-imefix into $(PREFIX)/bin
 	install -d $(PREFIX)/bin
 	install -m 755 bin/$(BIN) $(PREFIX)/bin/$(BIN)
 

@@ -12,9 +12,9 @@
 
 <p align="center"><a href="README.md">Read in English</a></p>
 
-`imefix` chạy [kiro-cli](https://kiro.dev) phía sau một pseudo-terminal và gửi từng phím vào chương trình một, thay vì gửi nguyên một cụm. Nó ra đời vì bộ gõ tiếng Việt và kiro-cli không đồng ý với nhau về cách sửa một từ.
+`kiro-imefix` chạy [kiro-cli](https://kiro.dev) phía sau một pseudo-terminal và gửi từng phím vào chương trình một, thay vì gửi nguyên một cụm. Nó ra đời vì bộ gõ tiếng Việt và kiro-cli không đồng ý với nhau về cách sửa một từ.
 
-Gõ tiếng Việt trong kiro-cli v3 thì `chào` thành `cào`. Bàn phím và OpenKey đều không sai. Chỉ là bộ gõ và chương trình hiểu khác nhau về một chuỗi byte ngắn, và imefix đứng giữa để hòa giải.
+Gõ tiếng Việt trong kiro-cli v3 thì `chào` thành `cào`. Bàn phím và OpenKey đều không sai. Chỉ là bộ gõ và chương trình hiểu khác nhau về một chuỗi byte ngắn, và kiro-imefix đứng giữa để hòa giải.
 
 ## Chuyện gì đang xảy ra
 
@@ -22,15 +22,15 @@ OpenKey và các bộ gõ tương tự sửa chữ bằng cách ghi đè. Khi b�
 
 Một chương trình có bộ xử lý dòng đầy đủ sẽ chèn ký tự giữ chỗ rồi xóa nó đi, nên cụm đó gần như vô hình. kiro-cli v3 không chèn U+202F nhưng vẫn thực hiện từng phím xóa lùi. Kết quả là mất một ký tự thật, và `chào` trở thành `cào`.
 
-Có hai thứ gây ra lỗi: chương trình đọc cả cụm như một lần, và ký tự giữ chỗ bị bỏ qua trong khi các phím xóa lùi thì không. imefix xử lý cả hai. Nó bỏ U+202F cùng đúng một phím xóa lùi đi kèm, rồi ghi từng phím còn lại riêng lẻ để chương trình xử lý theo thứ tự.
+Có hai thứ gây ra lỗi: chương trình đọc cả cụm như một lần, và ký tự giữ chỗ bị bỏ qua trong khi các phím xóa lùi thì không. kiro-imefix xử lý cả hai. Nó bỏ U+202F cùng đúng một phím xóa lùi đi kèm, rồi ghi từng phím còn lại riêng lẻ để chương trình xử lý theo thứ tự.
 
 ## Cài đặt
 
 Mỗi [bản phát hành](https://github.com/luandnh/kiro-imefix/releases) có sẵn file nén cho từng hệ điều hành và kiến trúc. Tải file phù hợp, giải nén, rồi đặt binary vào thư mục có trong `PATH`:
 
 ```sh
-tar -xzf imefix_1.0.0_darwin_arm64.tar.gz
-install -m 755 imefix ~/.local/bin/imefix
+tar -xzf kiro-imefix_1.0.0_darwin_arm64.tar.gz
+install -m 755 kiro-imefix ~/.local/bin/kiro-imefix
 ```
 
 File `checksums.txt` trong cùng bản phát hành chứa mã SHA-256 của từng file nén.
@@ -38,7 +38,7 @@ File `checksums.txt` trong cùng bản phát hành chứa mã SHA-256 của từ
 Nếu bạn đã có Go 1.27.4 trở lên, có thể bỏ qua bước tải file:
 
 ```sh
-go install github.com/luandnh/kiro-imefix/cmd/imefix@latest
+go install github.com/luandnh/kiro-imefix/cmd/kiro-imefix@latest
 ```
 
 Hoặc build từ mã nguồn:
@@ -51,44 +51,44 @@ make install
 
 `make install` đặt binary vào `~/.local/bin`. Đặt `PREFIX=/usr/local` nếu muốn đổi chỗ.
 
-Hiện hỗ trợ Linux và macOS trên amd64 và arm64. Windows chưa chạy được: phần pty dùng `SIGWINCH` và termios, `cmd/imefix` không biên dịch trên đó. Nếu bạn cần, gửi pull request nhé.
+Hiện hỗ trợ Linux và macOS trên amd64 và arm64. Windows chưa chạy được: phần pty dùng `SIGWINCH` và termios, `cmd/kiro-imefix` không biên dịch trên đó. Nếu bạn cần, gửi pull request nhé.
 
 ## Cách dùng
 
-`imefix` cư xử giống chương trình nó bọc. Mọi tham số được chuyển nguyên vẹn, nên lệnh quen thuộc vẫn hoạt động:
+`kiro-imefix` cư xử giống chương trình nó bọc. Mọi tham số được chuyển nguyên vẹn, nên lệnh quen thuộc vẫn hoạt động:
 
 ```sh
-imefix                  # kiro-cli
-imefix chat             # kiro-cli chat
-imefix --help           # trợ giúp của kiro-cli
+kiro-imefix                  # kiro-cli
+kiro-imefix chat             # kiro-cli chat
+kiro-imefix --help           # trợ giúp của kiro-cli
 ```
 
 Cách tiện nhất là thêm alias:
 
 ```sh
-alias kiro-cli=imefix
+alias kiro-cli=kiro-imefix
 ```
 
-Alias chỉ có tác dụng trong shell tương tác. Với script hay tiến trình con, dùng một wrapper script đặt trong thư mục xuất hiện trước trên `PATH`. imefix tìm `kiro-cli` thật trên `PATH` và bỏ qua file nào cùng binary với chính nó, nên một symlink tên `kiro-cli` trỏ về imefix sẽ không tạo vòng lặp: bạn sẽ nhận lỗi `not found in PATH`.
+Alias chỉ có tác dụng trong shell tương tác. Với script hay tiến trình con, dùng một wrapper script đặt trong thư mục xuất hiện trước trên `PATH`. kiro-imefix tìm `kiro-cli` thật trên `PATH` và bỏ qua file nào cùng binary với chính nó, nên một symlink tên `kiro-cli` trỏ về kiro-imefix sẽ không tạo vòng lặp: bạn sẽ nhận lỗi `not found in PATH`.
 
-Khi stdin hoặc stdout không phải terminal, không có gì phải điều tiết. imefix thay thế tiến trình của chính nó bằng chương trình được bọc, nên pipe, editor hook và script nhìn thấy chương trình trực tiếp, không thêm tiến trình trung gian.
+Khi stdin hoặc stdout không phải terminal, không có gì phải điều tiết. kiro-imefix thay thế tiến trình của chính nó bằng chương trình được bọc, nên pipe, editor hook và script nhìn thấy chương trình trực tiếp, không thêm tiến trình trung gian.
 
-Muốn trỏ imefix sang chương trình khác thì đặt `IMEFIX_COMMAND`:
+Muốn trỏ kiro-imefix sang chương trình khác thì đặt `KIRO_IMEFIX_COMMAND`:
 
 ```sh
-IMEFIX_COMMAND=vim imefix notes.txt
+KIRO_IMEFIX_COMMAND=vim kiro-imefix notes.txt
 ```
 
-### Phân biệt imefix và chương trình được bọc
+### Phân biệt kiro-imefix và chương trình được bọc
 
-imefix không tự phân tích tham số dòng lệnh, vì làm vậy sẽ đụng với flag của kiro-cli. Có hai tham số dành riêng cho imefix và chỉ có tác dụng khi nó là tham số duy nhất:
+kiro-imefix không tự phân tích tham số dòng lệnh, vì làm vậy sẽ đụng với flag của kiro-cli. Có hai tham số dành riêng cho kiro-imefix và chỉ có tác dụng khi nó là tham số duy nhất:
 
 ```sh
-imefix --imefix-help      # trợ giúp của imefix
-imefix --imefix-version   # phiên bản imefix
+kiro-imefix --kiro-imefix-help      # trợ giúp của kiro-imefix
+kiro-imefix --kiro-imefix-version   # phiên bản kiro-imefix
 ```
 
-`imefix --help` (không kèm gì khác) in trợ giúp của kiro-cli. `imefix --imefix-help chat` sẽ chuyển cả hai tham số cho kiro-cli.
+`kiro-imefix --help` (không kèm gì khác) in trợ giúp của kiro-cli. `kiro-imefix --kiro-imefix-help chat` sẽ chuyển cả hai tham số cho kiro-cli.
 
 ## Các chế độ
 
@@ -96,9 +96,9 @@ imefix --imefix-version   # phiên bản imefix
 
 | Chế độ | Cách hoạt động | Khi nào dùng |
 |--------|----------------|--------------|
-| `split` | Chia mỗi lần đọc thành từng phím. Chuỗi escape, ký tự UTF-8 và bracketed paste được giữ nguyên. Mỗi phím được ghi xuống pty riêng, cách nhau ít nhất `IMEFIX_DELAY_MS`. | kiro-cli và mọi TUI xử lý sai cụm phím của bộ gõ. Đây là chế độ xử lý lỗi ban đầu. |
+| `split` | Chia mỗi lần đọc thành từng phím. Chuỗi escape, ký tự UTF-8 và bracketed paste được giữ nguyên. Mỗi phím được ghi xuống pty riêng, cách nhau ít nhất `KIRO_IMEFIX_DELAY_MS`. | kiro-cli và mọi TUI xử lý sai cụm phím của bộ gõ. Đây là chế độ xử lý lỗi ban đầu. |
 | `coalesce` | Bỏ mọi cặp "ký tự in được rồi tới xóa lùi" trong cùng một lần đọc, phần còn lại ghi một lần. Không có độ trễ. | Chương trình bị lỗi với cụm phím nhưng không chịu được độ trễ. Cách này khá thô: một phím xóa lùi thật lọt vào cùng lần đọc với ký tự trước nó cũng bị bỏ theo. |
-| `off` | Chuyển dữ liệu vào nguyên vẹn. Chương trình vẫn chạy sau pty và `IMEFIX_DEBUG` vẫn ghi lại những gì nhận được. | Kiểm tra xem có phải lỗi do chính imefix, hoặc chạy chương trình bạn tin là tự xử lý tốt bộ gõ. |
+| `off` | Chuyển dữ liệu vào nguyên vẹn. Chương trình vẫn chạy sau pty và `KIRO_IMEFIX_DEBUG` vẫn ghi lại những gì nhận được. | Kiểm tra xem có phải lỗi do chính kiro-imefix, hoặc chạy chương trình bạn tin là tự xử lý tốt bộ gõ. |
 
 Chế độ `split` giữ cho TUI luôn ở tình huống đơn giản: nó không bao giờ nhận một cụm phím, nên không phải quyết định cách áp dụng nhiều phím xóa lùi liên tiếp.
 
@@ -106,19 +106,19 @@ Gõ một từ dài ở chế độ `split` tốn độ trễ cho từng phím. 
 
 ## Cấu hình
 
-imefix đọc cấu hình từ biến môi trường lúc khởi động. Tham số dòng lệnh không bao giờ được phân tích, nên không thể đụng với chương trình được bọc.
+kiro-imefix đọc cấu hình từ biến môi trường lúc khởi động. Tham số dòng lệnh không bao giờ được phân tích, nên không thể đụng với chương trình được bọc.
 
 | Biến | Mặc định | Ý nghĩa |
 |------|----------|---------|
-| `IMEFIX_COMMAND` | `kiro-cli` | Chương trình sẽ chạy. Tên không có dấu gạch chéo được tìm trên `PATH`; đường dẫn có dấu gạch chéo được dùng nguyên. |
-| `IMEFIX_MODE` | `split` | `split`, `coalesce`, hoặc `off`. |
-| `IMEFIX_DELAY_MS` | `2` | Thời gian chờ tối thiểu giữa các lần ghi ở chế độ `split`, tính bằng mili giây. Chấp nhận số lẻ (`0.5`), `0` là tắt độ trễ. |
-| `IMEFIX_KEEP_DUMMY` | chưa đặt | `1` hoặc `true` để tắt bộ lọc U+202F, giữ ký tự giữ chỗ của OpenKey lại. Hữu ích khi đoán xem lớp nào làm mất ký tự. |
-| `IMEFIX_DEBUG` | chưa đặt | Đường dẫn file nhận mỗi lần đọc từ stdin một dòng. Xem bên dưới. |
+| `KIRO_IMEFIX_COMMAND` | `kiro-cli` | Chương trình sẽ chạy. Tên không có dấu gạch chéo được tìm trên `PATH`; đường dẫn có dấu gạch chéo được dùng nguyên. |
+| `KIRO_IMEFIX_MODE` | `split` | `split`, `coalesce`, hoặc `off`. |
+| `KIRO_IMEFIX_DELAY_MS` | `2` | Thời gian chờ tối thiểu giữa các lần ghi ở chế độ `split`, tính bằng mili giây. Chấp nhận số lẻ (`0.5`), `0` là tắt độ trễ. |
+| `KIRO_IMEFIX_KEEP_DUMMY` | chưa đặt | `1` hoặc `true` để tắt bộ lọc U+202F, giữ ký tự giữ chỗ của OpenKey lại. Hữu ích khi đoán xem lớp nào làm mất ký tự. |
+| `KIRO_IMEFIX_DEBUG` | chưa đặt | Đường dẫn file nhận mỗi lần đọc từ stdin một dòng. Xem bên dưới. |
 
-Giá trị không hợp lệ dừng imefix trước khi chương trình được bọc kịp chạy, in lỗi ra stderr và trả mã thoát 2. Bao gồm chế độ không tồn tại, độ trễ âm hoặc không phải số, và giá trị không phải boolean cho `IMEFIX_KEEP_DUMMY`.
+Giá trị không hợp lệ dừng kiro-imefix trước khi chương trình được bọc kịp chạy, in lỗi ra stderr và trả mã thoát 2. Bao gồm chế độ không tồn tại, độ trễ âm hoặc không phải số, và giá trị không phải boolean cho `KIRO_IMEFIX_KEEP_DUMMY`.
 
-`IMEFIX_DEBUG` ghi các byte thô của từng lần đọc, có dấu nháy và mốc thời gian:
+`KIRO_IMEFIX_DEBUG` ghi các byte thô của từng lần đọc, có dấu nháy và mốc thời gian:
 
 ```
 1750000000.1234 in  "c"
@@ -130,13 +130,13 @@ File log ghi lại mọi thứ bạn gõ, kể cả mật khẩu bạn gõ trong
 
 ## Mã thoát
 
-imefix trả về mã thoát của chương trình được bọc, và có thêm vài mã cho lỗi xảy ra trước khi chương trình kịp chạy.
+kiro-imefix trả về mã thoát của chương trình được bọc, và có thêm vài mã cho lỗi xảy ra trước khi chương trình kịp chạy.
 
 | Mã | Ý nghĩa |
 |----|---------|
 | mã của chương trình | Chương trình được bọc thoát bình thường. |
 | `128+N` | Chương trình được bọc bị giết bởi tín hiệu N. |
-| `1` | imefix không chuyển được terminal sang chế độ raw. |
+| `1` | kiro-imefix không chuyển được terminal sang chế độ raw. |
 | `2` | Một giá trị cấu hình không phân tích được. |
 | `127` | Không tìm thấy chương trình, không khởi động được, hoặc `exec` thất bại ở nhánh không có terminal. |
 
@@ -152,20 +152,20 @@ Tokenizer hiểu vừa đủ ngữ pháp chuỗi escape để giữ nguyên phí
 
 Hai tài liệu đi sâu hơn. [docs/design.md](docs/design.md) nói về cách chia tiến trình, các goroutine, và lý do đằng sau từng quyết định. [docs/spec.md](docs/spec.md) là mô tả chuẩn cho đường xử lý dữ liệu vào và hợp đồng dòng lệnh, viết đủ chặt để một bản cài đặt khác có thể làm giống.
 
-## Khi nào không cần imefix
+## Khi nào không cần kiro-imefix
 
-Nếu bạn gõ không dùng bộ gõ, hoặc TUI của bạn xử lý OpenKey đúng, thì không có gì phải sửa: chạy trực tiếp chương trình cho xong. Nếu chỉ muốn có log debug, `IMEFIX_MODE=off` vẫn giữ pty trong luồng mà dữ liệu vào đi thẳng. Còn nếu chương trình lỗi y hệt khi không có imefix, lỗi nằm ở chương trình hoặc ở bộ gõ và nên báo lên đó.
+Nếu bạn gõ không dùng bộ gõ, hoặc TUI của bạn xử lý OpenKey đúng, thì không có gì phải sửa: chạy trực tiếp chương trình cho xong. Nếu chỉ muốn có log debug, `KIRO_IMEFIX_MODE=off` vẫn giữ pty trong luồng mà dữ liệu vào đi thẳng. Còn nếu chương trình lỗi y hệt khi không có kiro-imefix, lỗi nằm ở chương trình hoặc ở bộ gõ và nên báo lên đó.
 
 ## Phát triển
 
 ```sh
 make test         # go test -race ./...
 make lint         # kiểm tra gofmt + golangci-lint
-make build        # bin/imefix với phiên bản lấy từ git describe
+make build        # bin/kiro-imefix với phiên bản lấy từ git describe
 make snapshot     # tạo file phát hành cục bộ bằng GoReleaser, không đẩy lên
 ```
 
-Mã nguồn gồm hai package. `cmd/imefix` chứa CLI, cấu hình, thiết lập pty, xử lý tín hiệu, và các goroutine vận chuyển byte. `internal/input` chứa tokenizer, bộ lọc U+202F, và phần gộp dùng cho chế độ `coalesce`. Package input không phụ thuộc terminal hay tiến trình, nên test của nó là unit test thường.
+Mã nguồn gồm hai package. `cmd/kiro-imefix` chứa CLI, cấu hình, thiết lập pty, xử lý tín hiệu, và các goroutine vận chuyển byte. `internal/input` chứa tokenizer, bộ lọc U+202F, và phần gộp dùng cho chế độ `coalesce`. Package input không phụ thuộc terminal hay tiến trình, nên test của nó là unit test thường.
 
 Bản phát hành được tạo bằng cách đẩy tag như `v1.0.0`. Workflow release chạy lại các bước kiểm tra của CI, sau đó GoReleaser build file nén, ghi `checksums.txt`, và xuất bản release với ghi chú lấy từ commit kể từ tag trước. [CONTRIBUTING.md](CONTRIBUTING.md) có chi tiết cho người đóng góp.
 
