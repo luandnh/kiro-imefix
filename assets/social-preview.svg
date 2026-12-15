@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="imefix social preview">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d18"/>
+      <stop offset="1" stop-color="#111b2e"/>
+    </linearGradient>
+    <linearGradient id="sacc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#sbg)"/>
+  <rect x="0" y="0" width="1280" height="640" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="4"/>
+
+  <g transform="translate(112,200) scale(0.48)">
+    <rect width="512" height="512" rx="112" fill="#0d1626"/>
+    <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4"/>
+    <g fill="#ffffff" fill-opacity="0.24">
+      <circle cx="84" cy="110" r="9"/>
+      <circle cx="116" cy="110" r="9"/>
+      <circle cx="148" cy="110" r="9"/>
+    </g>
+    <text x="256" y="320" text-anchor="middle" font-family="'DejaVu Sans Mono','JetBrains Mono',Menlo,Consolas,monospace" font-size="156" font-weight="700" letter-spacing="-3"><tspan fill="#e6ecf7">ch</tspan><tspan fill="url(#sacc)">ào</tspan></text>
+    <text x="256" y="428" text-anchor="middle" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="42" fill="#8ea3c0" letter-spacing="10">imefix</text>
+  </g>
+
+  <text x="422" y="222" font-family="'DejaVu Sans','Inter',sans-serif" font-size="84" font-weight="700" fill="#f1f5f9">imefix</text>
+  <text x="422" y="284" font-family="'DejaVu Sans Mono','JetBrains Mono',monospace" font-size="28" fill="#94a3b8">github.com/luandnh/kiro-imefix</text>
+  <text x="422" y="344" font-family="'DejaVu Sans','Inter',sans-serif" font-size="32" fill="#cbd5e1">Run kiro-cli behind a pty so Vietnamese input</text>
+  <text x="422" y="386" font-family="'DejaVu Sans','Inter',sans-serif" font-size="32" fill="#cbd5e1">methods stop eating characters.</text>
+
+  <rect x="422" y="432" width="330" height="56" rx="28" fill="none" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="587" y="467" text-anchor="middle" font-family="'DejaVu Sans Mono',monospace" font-size="22" fill="#5eead4">chào → not cào</text>
+</svg>

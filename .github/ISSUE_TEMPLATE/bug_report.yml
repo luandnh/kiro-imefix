@@ -1,0 +1,90 @@
+name: Bug report
+description: Something is broken, or the wrapped program still receives corrupted input.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. A few details up front save a round of questions.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you typed, what you expected, and what arrived in the program instead.
+      placeholder: |
+        I typed "chào" and kiro-cli showed "cào".
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands, environment variables, and keys pressed.
+      placeholder: |
+        1. IMEFIX_DEBUG=/tmp/imefix.log imefix
+        2. type "chào" with OpenKey enabled
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: IMEFIX_MODE
+      options:
+        - split (default)
+        - coalesce
+        - off
+        - not sure
+    validations:
+      required: true
+
+  - type: input
+    id: imefix-version
+    attributes:
+      label: imefix version
+      description: Output of `imefix --imefix-version`.
+      placeholder: imefix v1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: wrapped-program
+    attributes:
+      label: Wrapped program and version
+      placeholder: kiro-cli v3.0.0, or vim 9.1 with IMEFIX_COMMAND=vim
+    validations:
+      required: true
+
+  - type: input
+    id: ime
+    attributes:
+      label: Input method
+      description: Which IME and version rewrites the text, on which keyboard layout.
+      placeholder: OpenKey 1.2.0, macOS 15, Telex
+
+  - type: input
+    id: environment
+    attributes:
+      label: OS and terminal
+      placeholder: macOS 15.2, iTerm2 3.5
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug log
+      description: |
+        Output from `IMEFIX_DEBUG=/tmp/imefix.log imefix`, if you can share it. It records every key you typed, so remove anything private.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for the same problem.
+          required: true
+        - label: I can reproduce it with the latest release.
+          required: true
