@@ -167,7 +167,7 @@ make snapshot     # tạo file phát hành cục bộ bằng GoReleaser, không 
 
 Mã nguồn gồm hai package. `cmd/kiro-imefix` chứa CLI, cấu hình, thiết lập pty, xử lý tín hiệu, và các goroutine vận chuyển byte. `internal/input` chứa tokenizer, bộ lọc U+202F, và phần gộp dùng cho chế độ `coalesce`. Package input không phụ thuộc terminal hay tiến trình, nên test của nó là unit test thường.
 
-Bản phát hành được tạo bằng cách đẩy tag như `v1.0.0`. Workflow release chạy lại các bước kiểm tra của CI, sau đó GoReleaser build file nén, ghi `checksums.txt`, và xuất bản release với ghi chú lấy từ commit kể từ tag trước. [CONTRIBUTING.md](CONTRIBUTING.md) có chi tiết cho người đóng góp.
+Bản phát hành được tạo bằng cách đẩy tag như `v1.0.0`. Workflow release chạy vet và test kèm race detector trên Linux, sau đó GoReleaser build file nén, ghi `checksums.txt`, và xuất bản release với ghi chú lấy từ `CHANGELOG.md`. macOS được workflow CI kiểm tra trên `main` và trên pull request. [CONTRIBUTING.md](CONTRIBUTING.md) có chi tiết cho người đóng góp.
 
 ## Tài liệu
 

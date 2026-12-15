@@ -9,7 +9,21 @@ permissions:
 
 jobs:
   verify:
-    uses: ./.github/workflows/ci.yml
+    name: test before release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test -race ./...
 
   release:
     name: goreleaser

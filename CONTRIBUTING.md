@@ -69,7 +69,7 @@ Maintainers cut releases from `main`:
 2. Commit that change, then tag it: `git tag -a v1.0.1 -m "v1.0.1"`.
 3. Push the commit and the tag: `git push origin main v1.0.1`.
 
-The tag push triggers the release workflow. It runs the CI checks again, then GoReleaser builds the four platform archives, writes `checksums.txt`, and publishes the GitHub release with notes generated from the commits since the previous tag. If the workflow fails, fix the problem on `main`, delete the tag locally and on the remote, and tag again. Never move a published tag; ship a new patch version instead.
+The tag push triggers the release workflow. It runs `go vet` and the race-enabled tests on Linux, then GoReleaser builds the four platform archives, writes `checksums.txt`, and publishes the GitHub release with the `CHANGELOG.md` section for that version as its notes. If the CHANGELOG has no section for the tag, the workflow fails before GoReleaser runs. On failure, fix the problem on `main`, delete the tag locally and on the remote, and tag again. Never move a published tag; ship a new patch version instead. The macOS test job lives in `ci.yml` and runs on `main` and pull requests, so a slow macOS runner queue cannot hold up a release.
 
 ## Reporting bugs
 
